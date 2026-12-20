@@ -1,0 +1,227 @@
+
+#about{
+margin:30px;
+padding:50px;
+background-color:lightblue;
+border:2px solid red;
+border-radius:15px;
+box-shadow:0 4px 50px rgba(0, 0, 0, 0.175);
+}
+h1{
+color:blue;
+justify-content: center;
+    align-items:flex-end ;
+
+}
+html{
+scroll-behavior:smooth;
+}
+body{
+text-align:center;
+font-size:40px;
+border:10px solid blue;
+border-radius:30px;
+}
+#gallery img {
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin:10px;
+box-shadow:0 4px 12px gray;
+transition:0.3s;
+animation: fade 1.5s ease-in-out;
+animation-delay: 1s;
+}
+#gallery img:hover{
+transform:scale(1.1);
+}
+.gallery-images{
+    display: grid;
+      grid-template-columns: repeat(3,1fr);
+    gap :20px;
+    justify-content: center;
+    align-items: center;
+    max-width: 700px;
+    margin:0 auto;
+  
+    
+}
+#sandwich ul{
+list-style:none;
+padding:0;
+display: grid;
+grid-template-columns: repeat(3,1fr);
+gap: 20px;
+
+}
+#sandwich li{
+background-color:wite;
+width:300px;
+margin:15px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 12px gray;
+transition:0.3s;
+font-size: 25px;
+font-weight: bold;
+text-align: center;
+}
+#sandwich li:hover{
+transform:translatey(-5px);
+box-shadow:0 8px 20px gray;
+background-color:lightblue;
+color:red;
+font-size:50px;
+}
+#pish-ghaza ul{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+#pish-ghaza li{
+background-color:wite;
+width:300px;
+margin:15px auto;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 12px gray;
+transition:0.3s;
+font-size: 25px;
+font-weight: bold;
+text-align: center;
+}
+#pish-ghaza li:hover{
+transform:translatey(-5px);
+box-shadow:0 8px 20px gray;
+background-color:lightblue;
+color:red;
+font-size:50px;
+}
+header {
+transition: all 0.3s ease;
+}
+header a:hover{
+color:red;
+font-size:50px;
+transform:translatey(-5px);
+display: inline-blok;
+}
+
+.top-btn{
+    background-color: aqua;
+    color: brown;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    position: fixed;
+    right: 120px;
+    bottom: 120px;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    
+}
+.top-btn:hover{
+    background-color: aliceblue;
+    transform: scale(1.2);
+}
+html{
+    scroll-behavior: smooth;
+}
+@media(max-width:600px){
+    *{
+        max-width: 100%;
+    }
+    body{
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        box-sizing: border-box;
+        background-color: rgb(243, 244, 237);
+    }
+    img{
+        max-width: 100%;
+        height: auto;
+    }
+    img{
+        display: block;
+        margin:10px  auto;
+    }
+    header{
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+    header a{
+        font-size: 12px;
+        margin: 4px;
+        padding: 8px;
+        box-sizing: border-box;
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+    #sandwich li,
+    #pish-ghaza li{
+        width: 85%;
+        margin: 8px auto;
+        box-sizing: border-box;
+        font-size: 20px;
+    }
+    #pish-ghaza ul{
+      list-style:none;
+      padding: 0;
+    }
+    .top-btn{
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        left:auto;
+        width: auto;
+        padding: 5px 8px;
+        font-size: 10px;
+        z-index: 1000;
+    }
+    h1{
+        font-size: 22px;
+        text-align: center
+    }
+    h2{
+        font-size: 18px;
+    }
+    p{
+        font-size: 14px;
+        line-height: 1.8;
+    }
+    .gallery-images{
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+    
+}
+@keyframes fade {
+        from{
+            opacity: 0;
+        transform: translateY(20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    h1{
+        animation: fade 5s;
+        animation-delay: 1s;
+    }
+    #cart li{
+        font-size: 15px;
+        padding: 8px;
+    }
+    #cart p{
+        font-size: 14px;
+    }

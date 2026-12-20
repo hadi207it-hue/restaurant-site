@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title> اغذیه دهه 70</title>
+<link rel="stylesheet" href="index.css">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+</head>
+
+<body id="top">
+<header>
+<h1>به مجموعه ما خوش آمدید </h1>
+<a href="#about">|درباره ما</a>
+<a href="#sandwich">|ساندویچ ها|</a>
+<a href="#pish-ghaza">|پیش غذا ها|</a>
+<a href="#location">آدرس</a>
+</header>
+<main>
+<section id="about">
+<h2>درباره رستوران</h2>
+<p>کیفیت و کمیت را با ما همزمان تجربه کنید </p>
+</section>
+<section id="gallery">
+<h3>نمونه ساندویچ ها </h3>
+<div class="gallery-images">
+<img src="images/photo.jpg" alt="ساندویچ ها">
+<img src="images/photo2.png" alt="پرسی">
+<img src="images/photo3.png" alt="پرسی">
+</div>
+</section>
+<section id="sandwich">
+
+<h2>ساندویچ ها</h2>
+<ul>
+<li>  228t    جگر <button onclick="addTocart('جگر', 228000)">  افزودن به سبد خرید</button></li>
+<li>248t       مرغ<button onclick="addTocart('مرغ',248000)">  افزودن به سبد خرید</button></li>
+<li>225t      هات داگ<button onclick="addTocart('هات داگ',225000)">  افزودن به سبد خرید</button></li>
+<li>195t    %برگر60<button onclick="addTocart('برگر % 60',195000)">  افزودن به سبد خرید</button></li>
+<li>188t     خوراک بندری <button onclick="addTocart('خوراک بندری',188000)">  افزودن به سبد خرید</button></li>
+<li>215t     خوراک جگر <button onclick="addTocart('خوراک جگر',215000)">  افزودن به سبد خرید</button></li>
+<li>225t     خوراک سیب زمینی <button onclick="addTocart('خوراک سیب زمینی',225000)">  افزودن به سبد خرید</button></li>
+<li>188t           سوسیس <button onclick="addTocart('سوسیس',188000)">  افزودن به سبد خرید</button> </li>
+<li>215t           کالباس <button onclick="addTocart('کالباس',215000)">  افزودن به سبد خرید</button>  </li>
+<li>465t         گوشت <button onclick="addTocart('گوشت',465000)">  افزودن به سبد خرید</button></li>
+<li>147t          فلافل <button onclick="addTocart('فلافل',147000)">  افزودن به سبد خرید</button> </li>
+<li>195t     استیک <button onclick="addTocart('استیک',195000)">  افزودن به سبد خرید</button></li>
+<li>265t     برگر دستی <button onclick="addTocart('برگر دستی',265000)">  افزودن به سبد خرید</button></li>
+<li>455t     زبان <button onclick="addTocart('زبان',455000)">  افزودن به سبد خرید</button></li>
+<li>230t     خوراک مرغ <button onclick="addTocart('خوراک مرغ',230000)">  افزودن به سبد خرید</button></li>
+
+</ul>
+</section>
+<section id="cart">
+    <h2>سبد خرید من</h2>
+    <ul id="cart-items"></ul>
+    <p>  مبلغ کل: تومان<span id="total">0</span></p>
+</section>
+<section id="pish-ghaza">
+<h3>پیش غذا</h3>
+<ul>
+<li>210t     سیب زمینی<button onclick="addTocart('سیب زمینی',210000)">  افزودن به سبد خرید</button></li>
+<li>268t          سیب زمینی با قارچ<button onclick="addTocart('سیب زمینی با قارچ',268000)">  افزودن به سبد خرید</button></li>
+<li>268t         سیب زمینی با پنیر<button onclick="addTocart('سسیب زمینی با پنیر',268000)">  افزودن به سبد خرید</button></li>
+<li>315t          سیب زمینی با قارچ و پنیر<button onclick="addTocart('سیب زمینی با قارچ و پنیر',315000)">  افزودن به سبد خرید</button></li>
+</ul>
+</section>
+<h2>اطلاعات مشتری</h2>
+<input type="text" id="customerName"
+placeholder="نام و نام خانوادگی">
+<input type="tel" id="customerPhone"
+placeholder="شماره تماس"
+inputmode="numer ic"
+pattern="[0-9]*">
+<button onclick="submitOrder()">ثبت سفارش</button>
+
+    </main>
+<footer id="location">
+<p> آدرس مجموعه</p>
+<a href="https://nshn.ir/casb1uy0eJBaqd">
+ادرس 
+</a>
+<img src="images/photo4.jpg" alt="ساندویچ">
+</footer>
+<a href="#top" class="top-btn">بازگشت به بالا</a>
+<script>
+    alert("<توجه:مشتری گرامی متاسفانه مجموعه فاقد پیک میباشد لذا برای دریافت سفارش خود حضوری تشریف بیارید . >باتشکر");
+    
+   let total = 0;
+   let cart = [];
+   function addTocart(name,price){
+    total=total + price;
+    cart.push(name)
+    document.getElementById("cart-items").innerHTML += "<li>"+ name + " - " + price + "تومان " +
+    "<button onclick='removeFromCart(this," + price + ")'> حذف</button></li>";
+    document.getElementById("total").innerText = total;
+   }
+   function removeFromCart(button,price){
+    total = total - price;
+    button.parentElement.remove();
+    document.getElementById("total").innerText = total;
+   }
+   let phone = document.getElementById("customerPhone");
+   function submitOrder(){
+   let footList = cart.join(" / ");
+    let name = document.getElementById("customerName").value;
+
+    if(name == "" || phone.value == "" )
+{
+    alert("لطفا تمام اطلاعات را وارد کنید ");
+    return;
+}
+if(phone.value.length != 11){
+    alert("شماره تلفن باید 11 رقم باشد");
+    return;
+}
+if(phone.value.substring(0,2) != "09"){
+    alert("شماره موبایل نامعتبر است");
+    return;
+}
+if (total == 0){
+    alert("سبد شما خالی است");
+    return;
+}
+
+ let answer = confirm("آیا از سفارش خود مطین هستید؟");
+ if(!answer){
+    return;
+    if(phone.value.trim() === ""){
+        alert ("لطفا شماره تلفن خود را وارد کنید");
+        return;
+    }
+    let whatsappNumber = "989020534251";
+    let massage = "سفارش جدید" + "\n نام مشتری " + " :: " + name + "\n شماره تماس" + " :: " + phone.value + "\n مبلغ کل" + " :: " + total + "تومان " + "\n غذاهای انتخابی" + 
+     " :: "+ footList;
+     let whatsappLink = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(massage);
+     window.open(whatsappLink, "_blank");
+ }
+ confirm("نام مشتری"+" :: " + name + "\n شماره تماس" + "  :: " + phone.value + "\n مبلغ کل"+"  :: " + total + "تومان" + "\n غذاهای انتخابی"+"  :: " + footList);
+ document.getElementById("orderStatus").textContent= orderStatus;
+   }
+   phone.addEventListener("input",function(){
+    phone.value = phone.value.replace(/\D/g,"");
+   });
+   let orderStatus = "در انتظار تایید رستوران";
+   document.getElementById("statusSelect").addEventListener("change", function(){
+    alert("وضعیت سفارش تغییر کرد به :" + this.value)
+   });
+     
+</script>
+<p id="orderStatus"></p>
+<section id="adminpanel">
+    <h2>پنل مدیریت رستوران</h2>
+    <h3>مدیریت وضعیت سفارش</h3>
+    <select id="statusSelect">
+    <option value="pending">در انتظار تأیید</option>
+    <option value="confirmed">سفارش تأیید شد</option>
+    <option value="preparing">در حال آماده‌سازی</option>
+    <option value="ready">آماده تحویل</option>
+</select>
+</section>
+</body>
+</html>
